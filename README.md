@@ -47,6 +47,18 @@ Export from ComfyUI UI → **Save (API Format)** → commit JSON under the proje
 | KidsBooks | [projects/kidsbooks.md](projects/kidsbooks.md) |
 | Color | [projects/color.md](projects/color.md) |
 
+## MCP (Cursor agents)
+
+Connect Cursor to Comfy via **Comfy Cloud MCP** and/or **local ComfyUI MCP**. See [docs/mcp.md](docs/mcp.md).
+
+Quick setup for cloud:
+
+```powershell
+powershell -File "$env:USERPROFILE\.cursor\scripts\Setup-ComfyCloudMcp.ps1"
+```
+
+Then restart Cursor and enable **comfy-cloud** in Customize → MCP.
+
 ## Models
 
 Put weights in `COMFY_MODELS_PATH` (default `D:\Models\comfy`). Folder names match ComfyUI conventions (`checkpoints/`, `loras/`, etc.). Can share storage with [ai-toolkit](https://github.com/ostris/ai-toolkit) via the same root path.

@@ -20,7 +20,7 @@ function Import-DotEnv {
 $envFile = Join-Path $StackRoot ".env"
 if (-not (Test-Path $envFile)) {
     Copy-Item (Join-Path $StackRoot ".env.example") $envFile
-    Write-Host "Created .env from .env.example — review COMFY_MODELS_PATH before downloading models."
+    Write-Host "Created .env from .env.example - review COMFY_MODELS_PATH before downloading models."
 }
 
 $dotenv = Import-DotEnv $envFile
@@ -46,8 +46,15 @@ $Python = Join-Path $VenvPath "Scripts\python.exe"
 $Pip = Join-Path $VenvPath "Scripts\pip.exe"
 
 Write-Host "Installing ComfyUI requirements ..."
-& $Pip install --upgrade pip
+& $Python -m pip install --upgrade pip
 & $Pip install -r (Join-Path $ComfyApp "requirements.txt")
+
+# CPU torch from requirements.txt is not usable on GPU machines — reinstall CUDA build on Windows
+if ($IsWindows -or $env:OS -match "Windows") {
+    Write-Host "Installing CUDA-enabled PyTorch (cu124) ..."
+    & $Pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu124 --force-reinstall
+    & $Pip install "typing-extensions>=4.14.1"
+}
 
 # --- extra_model_paths.yaml ---
 $ModelsPathNormalized = $ModelsPath -replace '\\', '/'
