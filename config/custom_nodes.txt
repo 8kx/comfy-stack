@@ -1,0 +1,2 @@
+# One git repo URL per line. Installed by scripts/install.ps1 into app/custom_nodes/
+# Add pins here as the shared stack grows.

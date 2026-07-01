@@ -1,0 +1,20 @@
+# Upstream ComfyUI clone (managed by scripts/install.ps1)
+app/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Local config (copy from .env.example)
+.env
+
+# Models and outputs stay outside git
+models/
+output/
+input/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
